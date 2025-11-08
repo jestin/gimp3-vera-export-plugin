@@ -46,7 +46,7 @@ this plugin are available.
 
 ### Windows
 
-<TBD>
+TBD
 
 ## Usage
 
