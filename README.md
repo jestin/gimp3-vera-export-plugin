@@ -1,79 +1,59 @@
 # gimp-vera-tileset-plugin
 
-A gimp plugin for creating tilesets for the VERA graphics chip.
+A plugin for GIMP 3.x for creating bitmap and tileset graphics for the VERA
+graphics chip.
+
+**IMPORTANT** - This repository is only for GIMP version 3.x or greater.  For
+GIMP 2.x versions, please see the
+[gimp-vera-tilset-plugin](https://github.com/jestin/gimp-vera-tileset-plugin)
+repository.
 
 ![gimp-vera-plugin](gimp-vera-plugin.png)
 
 The [VERA graphics chip](https://github.com/fvdhoef/vera-module) that is being
-used by the Commander X16 modern retro computer can render graphics based on
-the contents of its onboard video RAM, but those contents need to be in a
-specific format.  This plugin is able to produce binary files in that format,
-which can then by loaded into the VERA's video RAM for display.  This includes
-the ability to export palette binaries that can also be loaded into the VERA.
-Additionally, this plugin is able to produce simple tileset files that are
-compatible with the [Tiled](https://github.com/mapeditor/tiled) tile mapping
-application.  This can then be used in conjunction with
-[tmx2vera](https://github.com/jestin/tmx2vera), a Tiled to VERA converter
-application, which allows for game engine style development for Commander X16
-games and applications.
+used by the Commander X16 modern retro computer can render graphics based on the
+contents of its onboard video RAM, but those contents need to be in a specific
+format.  This plugin is able to produce binary files in that format, which can
+then by loaded into the VERA's video RAM for display.  This includes the ability
+to export palette binaries that can also be loaded into the VERA.  Additionally,
+this plugin is able to produce simple tileset files that are compatible with the
+[Tiled](https://github.com/mapeditor/tiled) tile mapping application.  This can
+then be used in conjunction with [tmx2vera](https://github.com/jestin/tmx2vera),
+a Tiled to VERA converter application, which allows for game engine style
+development for Commander X16 games and applications.
 
 ## Compilation and Installation
 
 ### Linux
 
-To install this plugin, you need to make sure your system has `gimptool-2.0`
+To install this plugin, you need to make sure your system has `gimptool-3.0`
 installed.  This GIMP-provided command line tool is used by the plugin's
 `Makefile` in order to specify includes and library dependencies, as well as
 facilitate installation of the plugin.  If all the appropriate GIMP development
 dependencies are installed, you should be able to compile and install with:
 
 ```
-$ make
-$ make install
-$ sudo make install-ui
+$ make $ make install
 ```
+
+It is strongly recommended that GIMP is first built from source using the
+[official GIMP build
+instructions](https://testing.developer.gimp.org/core/setup/build/).  This is
+recommended _even if the plugin is intended to be used with a distributed build_
+and not the self-built binaries.  This is because building the correct GIMP
+version from source is the best way to ensure that all build dependnecies of
+this plugin are available.
 
 ### Windows
-<!-- section made by Adiee5, ruined by Frosty-J -->
 
-Things become significantly more complicated here, because Windows comes without
-any kind of C compiler.
-
-- Install [MSYS2](https://www.msys2.org/).
-  - If you change its install path, update line 3 of the below code block
-    accordingly.
-- From the Start menu, right-click **MSYS MINGW64 Shell** -> **Run as 
-  administrator**.
-  - If on a 32-bit system, you'll have to run **MSYS MINGW32** instead.
-- Enter `pacman -Syyuu` to force package updates (middle-click to paste).
-- Install the [Stable branch (GIMP 2.10) dependencies](
-  https://developer.gimp.org/core/setup/build/windows/#stable-branch-gimp-210-dependencies).
-- `pacman -S mingw-w64-x86_64-gimp`
-  - If on 32-bit, instead: `pacman -S mingw-w64-i686-gimp`
-- Clone this repository, build and install:
-
-```
-git clone https://github.com/jestin/gimp-vera-tileset-plugin
-cd gimp-vera-tileset-plugin
-
-ln -s /c/msys64/mingw64/include/libxml2/libxml /c/msys64/mingw64/include/libxml
-gimptool-2.0 -n --build vera_tileset.c | sed '$s/$/-lxml2/' > win.localcomp.sh
-./win.localcomp.sh
-
-cp plug-in-file-vera-*.ui "/c/Program Files/GIMP 2/share/gimp/2.0/ui/plug-ins"
-mkdir "/c/Program Files/GIMP 2/lib/gimp/2.0/plug-ins/vera_tileset"
-cp vera_tileset.exe "/c/Program Files/GIMP 2/lib/gimp/2.0/plug-ins/vera_tileset"
-```
-
-If all's gone well, open GIMP. MSYS2 is no longer needed and the repository
-folder can be deleted.
+<TBD>
 
 ## Usage
 
-The plugin defines both interactive and non-interactive run modes, so you can
-use it through a user interface from within GIMP, or from the command line with
-scripts.  In either case, the plugin requires that you set your image to
-_Indexed_ mode (using a palette to reference your colors).
+The plugin defines both interactive and non-interactive run modes, so can be
+used through a either the user interface from within GIMP, or from the command
+line with scripts.  In either case, the plugin requires that you set your image
+to _Indexed_ mode (using a palette to reference your colors).
 
 ### Interactive Mode
 
@@ -83,26 +63,21 @@ export.
 
 ![export](Export.png)
 
-Hit "Export" to continue, and you will be prompted for whether you wish to
-export a tile set or a bitmap.
+Hit "Export" to continue, and you will be shown the custom export dialog that
+can be used to set the specifics the VERA compatible export.
 
-![export type](Export_Type.png)
+![export dialog](Export_Dialog.png)
 
-If you choose to export a tile set, you will be promoted for some details about
-the tiles, and also about additional exports such as VERA-compatible palette
-file, Tiled tileset file, and a BMP file to be used with Tiled tilesets.
-Choose the correct settings for your needs.  You also choose whether or not you
-want a 2-byte header added to the file, which is often a convention on
-Commodore and Commodore-like computers.  If selected, this header will be added
-to all VERA-compatible file outputs, including bitmaps, tile sets, and palette
-files.
+If a tileset is chosen, the options available for tilesets will remain active in
+the dialog, This includes options regarding the tile size and whether to export
+a separate tileset file that is compatible with the Tiled tileset and tilemap
+editing program. If a bitmap export is chosen, the tileset options will be
+disabled.
 
-![tile settings](Tile_Settings.png)
-
-If you choose to export a bitmap instead of tiles, you will be shown a
-different dialog with more limited settings.
-
-![bitmap settings](Bitmap_Settings.png)
+It can also be chosen whether or not to add a 2-byte header added to the file,
+which is often a convention on Commodore and Commodore-like computers.  If
+selected, this header will be added to all VERA-compatible file outputs,
+including bitmaps, tile sets, and palette files.
 
 Both of these types of exports will result in files that can be loaded directly
 into the VERA's VRAM using the `SETLFS`, `SETNAM`, and `LOAD` routines of the
@@ -112,134 +87,60 @@ Commander X16 Kernal.
 
 Alternatively, you may want to export your graphics resources by way of a build
 system such as GNU `make`.  For those situations, it is best to script the
-export of your resources from your build system.  For this to be done, you will
-need to create a script to call the plugin and put it in your GIMP scripts
-directory.  This script should work for most use cases:
+export of your resources from your build system.  For convenience, two scripts
+have also been included with this plugin that allow for the plugin to be easily
+called from Makefiles.  One is for converting a GIMP project file to a
+VERA-compatible tileset (`export-vera`), and the other is for converting a GIMP
+project file to a VERA-compatible bitmap (`make-vera-bitmap`).
 
-```
-(define (export-vera filename
-					 outfile
-					 export-type
-					 file-header
-					 tile-bpp
-					 tile-width
-					 tile-height
-					 tiled-file
-					 bmp-file
-					 pal-file)
-  (let* ((image (car (gimp-file-load RUN-NONINTERACTIVE filename filename)))
-		(drawable (car (gimp-image-get-active-layer image))))
-  (file-vera-export RUN-NONINTERACTIVE
-				  image drawable outfile outfile export-type file-header tile-bpp tile-width tile-height tiled-file bmp-file pal-file)
-  (gimp-image-delete image)))
-```
-
-Name this file something like `vera_export.scm` and place it in the GIMP
-scripts directory for your particular installation.  On Ubuntu, the correct
-directory is `~/.config/GIMP/2.10/scripts/`, replacing `2.10` for your version
-of GIMP.
-
-With that in place, you can now run both GIMP and the plugin non-interactively
-from a `Makefile` or build script:
+With these scripts installed, GIMP can be called from a `Makefile` or build
+script:
 
 ```
 MYTILES.BIN: MyTiles.xcf
-	gimp -i -b '(export-vera "MyTiles.xcf" "MYTILES.BIN" 0 0 8 16 16 0 1 0)' -b '(gimp-quit 0)'
+	gimp -i -d -f --batch-interpreter plug-in-script-fu-eval -b '(export-vera "MyTiles.xcf" "MYTILES.BIN" "tileset" 0 "8bpp" "16" "16" 0 1 0)' -b '(gimp-quit 0)' --quit
 ```
 
 This exports the tiles in MyTiles.xcf as a VERA tile set, at 8 bits per pixel,
-16 pixel width, 16 pixel height, without created a Tiled tileset file, with
+16 pixel width, 16 pixel height, without creating a Tiled tileset file, with
 creating a corresponding BMP, and without writing out a VERA-compatible palette
 file.  Whenever `make` detects a change in `MyTiles.xcf`, it will re-run this
 command.  This makes it such that you only need to save your GIMP project, and
 `make` will determine when your resources need to be exported and when they
 don't.
 
+**IMPORTANT** - The syntax for calling these scripts from non-interactive mode
+has changed, so build scripts and makefiles written for the previous version of
+this plugin will need to be updated.  The GIF below shows a recording of the old
+plugin, so ignore the syntax, and instead use what is provided above.
+
 ![gimp compile](gimp_compile.gif)
 
-You can also create other useful GIMP scripts that use the `file-vera-export`
-procedure that the plugin defines.  For example, you may want to design an
-image at a larger resolution (perhaps for some box art, promotional materials,
-etc.) but still have it converted to a bitmap for use by the VERA.  In this
-case, you could write a script that crops, scales, converts to indexed mode,
-and finally exports the output using the `file-vera-export` procedure:
-
-```
-(define (make-vera-bitmap filename
-					 outfile
-					 file-header
-					 orig-width
-					 orig-height
-					 bpp
-					 bmp-file
-					 pal-file)
-  (let* (
-		 (image (car (gimp-file-load RUN-NONINTERACTIVE filename filename)))
-		 (drawable (car (gimp-image-get-active-layer image)))
-		 (cropped-width (/ (* 320 orig-height) 240))
-		 (x-off (/ (- orig-width cropped-width) 2))
-		 )
-	(gimp-image-crop image cropped-width orig-height x-off 0)
-	(gimp-image-scale image 320 240)
-	(gimp-image-convert-indexed image CONVERT-DITHER-FIXED CONVERT-PALETTE-GENERATE (expt 2 bpp) 0 0 "")
-	(file-vera-export RUN-NONINTERACTIVE
-					image drawable outfile outfile 1 file-header bpp 8 8 0 bmp-file pal-file)
-	(gimp-image-delete image)
-	)
-  )
-```
-
-With this script defined and placed in the scripts directory, you can now
-create a make target that generates a VERA bitmap binary from a much higher
-resolution GIMP project:
+The `make-vera-bitmap` script will likewise create a VERA-compatible bitmap
+file, using many of the same options:
 
 ```
 MYBITMAP.BIN: MyBitmap.xcf
-	gimp -i -d -f -b '(make-vera-bitmap "MyBitmap.xcf" "MYBITMAP.BIN" 0 1920 1080 4 1 1)' -b '(gimp-quit 0)'
+	gimp -i -d -f --batch-interpreter plug-in-script-fu-eval -b '(make-vera-bitmap "MyBitmap.xcf" "MYBITMAP.BIN" 0 1920 1080 "4bpp" 1 1)' -b '(gimp-quit 0)' --quit
 ```
 
-Now you can create your artwork in a more professional quality and have it
-automatically converted to a format that can be used by your application.
+This script needs to be told the original size of the image in the GIMP project
+file, and will automatically scale it down to a full-screen image and convert it
+to a binary capable of being loaded directly into the VERA's video memory.
+
+**IMPORTANT** - This script has also had its syntax changed, so existing scripts
+and makefiles that use the previous plugin's version will need to be upgraded.
+The recording below is from the previous plugin, so ignore the syntax displayed.
 
 ![make bitmap from script](make_bitmap_script.gif)
 
-## VERA Colormap Conversion
-
-In addition to the tile and bitmap exports, this plugin includes a tool for
-viewing artwork with the colors that will be displayed on the VERA.  While the
-GIMP's colormap uses 8 bits per channel to define a color, the VERA's palette
-uses 4 bits per channel.  This inevitably leads to some slight color
-differences from what is displayed in the GIMP.  While these differences are
-very minor, this problem can be mitigated.
-
-This plugin adds a "Convert to VERA compatible colors" feature under Colors ->
-Map.  This will modify the colors in your image's colormap to more accurately
-display how those existing colors will render on the VERA.  Due to the
-downgrading of the color space that already takes place during a VERA export,
-running this tool will have no effect on the export of the image.  It's simply
-changing the least significant bits that are discarded on export.  However, the
-colors in the GIMP will now be closer to how they will appear on the VERA
-hardware.
-
-For example, here is a 16-color image shown in GIMP:
-
-![before color correction](before_export.png)
-
-And here is how that image renders on the VERA:
-
-![on VERA](on_VERA.png)
-
-After running "Convert to VERA compatible colors", the image in GIMP now looks like:
-
-![after correction](color_correction.png)
-
-While still not perfect (especially when taking into account different monitors
-and different emulator implementations) the image can now be edited with colors
-closer to how they will eventually be rendered.  Meanwhile, the exported
-palette is still bit-for-bit identical to what was export prior to running the
-tool.
-
 ## Video Demonstrations
+
+**IMPORTANT** - These are older videos recorded with the previous version of
+this plugin.  While the functionality is still the same, the interface of the
+plugin will be slightly different.  However, all the same principals apply, and
+the videos should still serve as a good representation of what can be achieved
+with this plugin.
 
 Tools Overview:
 
