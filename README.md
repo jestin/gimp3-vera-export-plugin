@@ -33,7 +33,8 @@ facilitate installation of the plugin.  If all the appropriate GIMP development
 dependencies are installed, you should be able to compile and install with:
 
 ```
-$ make $ make install
+$ make
+$ make install
 ```
 
 It is strongly recommended that GIMP is first built from source using the
@@ -46,7 +47,35 @@ this plugin are available.
 
 ### Windows
 
-TBD
+Download and install MSYS2 from https://www.msys2.org/#installation.  
+After installation, open MSYS2 MINGW64 from the Start menu.
+
+Install dependencies. Accept the defaults.
+```
+pacman -S \
+  mingw-w64-x86_64-toolchain mingw-w64-x86_64-libxml2 base-devel git \
+  mingw-w64-x86_64-gtk3 mingw-w64-x86_64-json-glib mingw-w64-x86_64-lcms2 \
+  mingw-w64-x86_64-gexiv2
+```
+
+Clone the repository and change to its directory.
+```
+git clone https://github.com/jestin/gimp3-vera-export-plugin
+cd gimp3-vera-export-plugin/
+```
+
+Locate where GIMP is installed. An easy way to do so is to right-click its entry in the Start menu -> Open file location.  
+Adjust the following instructions accordingly for your own installation path. Likely you will only have to change the username:
+```
+export PATH=$PATH:"/c/Users/admin/AppData/Local/Programs/GIMP 3/bin"
+export PKG_CONFIG_PATH="/c/Users/admin/AppData/Local/Programs/GIMP 3/lib/pkgconfig"
+```
+
+Build and install:
+```
+make GIMPTOOL=gimptool.exe PLUGIN=vera_export.exe
+make install GIMPTOOL=gimptool.exe PLUGIN=vera_export.exe
+```
 
 ## Usage
 
