@@ -416,7 +416,7 @@ gboolean save_all_tsx(const gchar *filename,
 						image_height,
 						tile_width,
 						tile_height,
-						&error))
+						error))
 			{
 				ret = false;
 			}
@@ -448,7 +448,7 @@ gboolean save_all_tsx(const gchar *filename,
 					image_height,
 					tile_width,
 					tile_height,
-					&error))
+					error))
 		{
 			ret = FALSE;
 		}

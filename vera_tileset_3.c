@@ -304,7 +304,7 @@ vera_export (GimpProcedure        *procedure,
 					tile_width,
 					tile_height,
 					bmp_file,
-					error))
+					&error))
 		{
 			status = GIMP_PDB_EXECUTION_ERROR;
 		}
